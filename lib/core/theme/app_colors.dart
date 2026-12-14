@@ -12,6 +12,7 @@ class AppColors {
   static const Color supportButton = Color(0xFF6D85B0);
   static const Color badgeRed = Color(0xFFE02424);
   static const Color badgeGreen = Color(0xFF2EAE4F);
+  static const Color completedCard = Color(0xFF0F730F);
   static const Color textDark = Color(0xFF1C1C1C);
   static const Color textMuted = Color(0xFF8A8A8A);
   static const Color fieldBorder = Color(0xFFE3E3E3);

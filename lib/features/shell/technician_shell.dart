@@ -2,20 +2,22 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../core/theme/app_colors.dart';
-import '../../core/theme/app_text_styles.dart';
+import '../agenda/agenda_page.dart';
+import '../completadas/completadas_page.dart';
+import '../en_curso/en_curso_page.dart';
+import '../ganancias/ganancias_page.dart';
 import '../home/home_page.dart';
 import '../pendientes/mock/pending_services.dart';
 import '../pendientes/pendientes_page.dart';
+import '../sidebar/technician_sidebar.dart';
 import 'widgets/service_segment_bar.dart';
 import 'widgets/technician_bottom_bar.dart';
 import 'widgets/technician_header.dart';
 
-enum _ShellBody { help, pendientes, enCurso, completadas }
+enum _ShellSection { home, agenda, ganancias }
 
-/// Marco compartido de Home y Pendientes.
-///
-/// En Inicio el chip Pendientes se muestra activo, como en la maqueta.
-/// Pulsarlo abre la lista. El botón atrás vuelve al centro de ayuda.
+/// Marco fijo con bottom bar.
+/// Agenda y Ganancias reemplazan el cuerpo y reordenan los accesos laterales.
 class TechnicianShell extends StatefulWidget {
   const TechnicianShell({super.key});
 
@@ -24,46 +26,80 @@ class TechnicianShell extends StatefulWidget {
 }
 
 class _TechnicianShellState extends State<TechnicianShell> {
+  final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
   bool _online = true;
-  _ShellBody _body = _ShellBody.help;
+  _ShellSection _section = _ShellSection.home;
+  ServiceSegment _routerSegment = ServiceSegment.pendientes;
 
-  ServiceSegment get _selectedSegment {
-    switch (_body) {
-      case _ShellBody.help:
-      case _ShellBody.pendientes:
-        return ServiceSegment.pendientes;
-      case _ShellBody.enCurso:
-        return ServiceSegment.enCurso;
-      case _ShellBody.completadas:
-        return ServiceSegment.completadas;
-    }
-  }
+  bool get _showsHomeBadges => _section == _ShellSection.home;
 
-  bool get _showsHomeBadges => _body == _ShellBody.help;
+  TechnicianBottomBarMode get _bottomBarMode => switch (_section) {
+        _ShellSection.home => TechnicianBottomBarMode.home,
+        _ShellSection.agenda => TechnicianBottomBarMode.agenda,
+        _ShellSection.ganancias => TechnicianBottomBarMode.ganancias,
+      };
 
   void _onSegmentSelected(ServiceSegment segment) {
+    setState(() => _routerSegment = segment);
+  }
+
+  void _goHome() {
     setState(() {
-      switch (segment) {
-        case ServiceSegment.pendientes:
-          _body = _ShellBody.pendientes;
-        case ServiceSegment.enCurso:
-          _body = _ShellBody.enCurso;
-        case ServiceSegment.completadas:
-          _body = _ShellBody.completadas;
-      }
+      _section = _ShellSection.home;
+      _routerSegment = ServiceSegment.pendientes;
     });
   }
 
-  void _backToHelp() {
-    setState(() => _body = _ShellBody.help);
+  void _openAgenda() {
+    setState(() => _section = _ShellSection.agenda);
+  }
+
+  void _openGanancias() {
+    setState(() => _section = _ShellSection.ganancias);
+  }
+
+  void _onLeftTap() {
+    switch (_section) {
+      case _ShellSection.home:
+        _openAgenda();
+      case _ShellSection.agenda:
+        _goHome();
+      case _ShellSection.ganancias:
+        _openAgenda();
+    }
+  }
+
+  void _onRightTap() {
+    switch (_section) {
+      case _ShellSection.home:
+        _openGanancias();
+      case _ShellSection.agenda:
+        _openGanancias();
+      case _ShellSection.ganancias:
+        _goHome();
+    }
+  }
+
+  void _backFromNested() {
+    if (_section != _ShellSection.home) {
+      _goHome();
+      return;
+    }
+    if (_routerSegment != ServiceSegment.pendientes) {
+      setState(() => _routerSegment = ServiceSegment.pendientes);
+    }
   }
 
   @override
   Widget build(BuildContext context) {
+    final canPop =
+        _section == _ShellSection.home &&
+        _routerSegment == ServiceSegment.pendientes;
+
     return PopScope(
-      canPop: _body == _ShellBody.help,
+      canPop: canPop,
       onPopInvokedWithResult: (didPop, _) {
-        if (!didPop) _backToHelp();
+        if (!didPop) _backFromNested();
       },
       child: AnnotatedRegion<SystemUiOverlayStyle>(
         value: SystemUiOverlayStyle.light.copyWith(
@@ -72,34 +108,16 @@ class _TechnicianShellState extends State<TechnicianShell> {
           systemNavigationBarIconBrightness: Brightness.light,
         ),
         child: Scaffold(
+          key: _scaffoldKey,
           backgroundColor: AppColors.white,
+          drawer: TechnicianSidebar(fullName: technicianPreview.fullName),
           body: Column(
             children: [
-              TechnicianHeader(
-                name: technicianPreview.name,
-                online: _online,
-                notificationCount: technicianPreview.notificationCount,
-                onOnlineChanged: (value) {
-                  setState(() => _online = value);
-                },
-              ),
-              const SizedBox(height: 25),
-              Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 30,
-                ),
-                child: ServiceSegmentBar(
-                  selected: _selectedSegment,
-                  onSelected: _onSegmentSelected,
-                ),
-              ),
-              Expanded(child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 10,
-                ),
-                child: _section,
-              )),
+              Expanded(child: _body),
               TechnicianBottomBar(
+                mode: _bottomBarMode,
+                onLeftTap: _onLeftTap,
+                onRightTap: _onRightTap,
                 agendaBadge: _showsHomeBadges
                     ? technicianPreview.agendaBadge
                     : null,
@@ -114,27 +132,62 @@ class _TechnicianShellState extends State<TechnicianShell> {
     );
   }
 
-  Widget get _section {
-    switch (_body) {
-      case _ShellBody.help:
-        return const HomePage();
-      case _ShellBody.pendientes:
-        return const PendientesPage();
-      case _ShellBody.enCurso:
-        return const _EmptyServices(message: 'Sin servicios en curso');
-      case _ShellBody.completadas:
-        return const _EmptyServices(message: 'Sin servicios completados');
+  Widget get _body {
+    switch (_section) {
+      case _ShellSection.agenda:
+        return AgendaPage(onBack: _goHome);
+      case _ShellSection.ganancias:
+        return GananciasPage(onBack: _goHome);
+      case _ShellSection.home:
+        return _buildHomeBody();
     }
   }
-}
 
-class _EmptyServices extends StatelessWidget {
-  const _EmptyServices({required this.message});
+  Widget _buildHomeBody() {
+    return Column(
+      children: [
+        TechnicianHeader(
+          name: technicianPreview.name,
+          online: _online,
+          notificationCount: technicianPreview.notificationCount,
+          onMenuPressed: () => _scaffoldKey.currentState?.openDrawer(),
+          onOnlineChanged: (value) {
+            setState(() => _online = value);
+          },
+        ),
+        const SizedBox(height: 25),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 30),
+          child: ServiceSegmentBar(
+            selected: _routerSegment,
+            onSelected: _onSegmentSelected,
+          ),
+        ),
+        Expanded(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(20, 18, 20, 24),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                _routerBody,
+                const SizedBox(height: 24),
+                const HomePage(),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
 
-  final String message;
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(child: Text(message, style: AppTextStyles.emptyState));
+  Widget get _routerBody {
+    switch (_routerSegment) {
+      case ServiceSegment.pendientes:
+        return const PendientesPage();
+      case ServiceSegment.enCurso:
+        return const EnCursoPage();
+      case ServiceSegment.completadas:
+        return const CompletadasPage();
+    }
   }
 }

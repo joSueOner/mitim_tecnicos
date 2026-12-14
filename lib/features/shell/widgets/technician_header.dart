@@ -11,12 +11,14 @@ class TechnicianHeader extends StatelessWidget {
     required this.online,
     required this.notificationCount,
     required this.onOnlineChanged,
+    this.onMenuPressed,
   });
 
   final String name;
   final bool online;
   final int notificationCount;
   final ValueChanged<bool> onOnlineChanged;
+  final VoidCallback? onMenuPressed;
 
   @override
   Widget build(BuildContext context) {
@@ -43,13 +45,14 @@ class TechnicianHeader extends StatelessWidget {
                         const _TechnicianAvatar(),
                         const Spacer(),
                         IconButton(
-                          onPressed: () {},
+                          onPressed: onMenuPressed,
                           tooltip: 'Menú',
                           visualDensity: VisualDensity.compact,
-                          icon: const Icon(
-                            Icons.menu,
+                          icon: Image.asset(
+                            'assets/images/icons/menu.png',
+                            width: 24,
+                            height: 24,
                             color: AppColors.white,
-                            size: 28,
                           ),
                         ),
                         _BellButton(count: notificationCount),
@@ -126,10 +129,11 @@ class _BellButton extends StatelessWidget {
       icon: Stack(
         clipBehavior: Clip.none,
         children: [
-          const Icon(
-            Icons.notifications_none,
+          Image.asset(
+            'assets/images/icons/bell.png',
+            width: 24,
+            height: 24,
             color: AppColors.white,
-            size: 28,
           ),
           Positioned(
             right: -8,
