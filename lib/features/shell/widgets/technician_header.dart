@@ -1,7 +1,15 @@
-import 'package:flutter/material.dart';
+import 'dart:convert';
+import 'dart:io';
 
+import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
+
+import '../../../core/storage/session_storage.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
+import '../../auth/services/auth_session.dart';
+import '../../personal/data/personal_api.dart';
+import '../../personal/data/personal_models.dart';
 import 'count_badge.dart';
 
 class TechnicianHeader extends StatelessWidget {
@@ -72,8 +80,128 @@ class TechnicianHeader extends StatelessWidget {
   }
 }
 
-class _TechnicianAvatar extends StatelessWidget {
+/// Avatar del home: misma galería + `user/update` (foto_facial) que editar perfil.
+class _TechnicianAvatar extends StatefulWidget {
   const _TechnicianAvatar();
+
+  @override
+  State<_TechnicianAvatar> createState() => _TechnicianAvatarState();
+}
+
+class _TechnicianAvatarState extends State<_TechnicianAvatar> {
+  final ImagePicker _picker = ImagePicker();
+  final PersonalApi _api = PersonalApi();
+  final SessionStorage _session = SessionStorage.instance;
+
+  File? _localFile;
+  bool _uploading = false;
+
+  @override
+  void initState() {
+    super.initState();
+    AuthSession.instance.addListener(_onSession);
+  }
+
+  @override
+  void dispose() {
+    AuthSession.instance.removeListener(_onSession);
+    super.dispose();
+  }
+
+  void _onSession() {
+    if (!mounted) return;
+    setState(() => _localFile = null);
+  }
+
+  Future<void> _changePhoto() async {
+    if (_uploading) return;
+
+    final file = await _picker.pickImage(
+      source: ImageSource.gallery,
+      maxHeight: 720,
+      maxWidth: 720,
+      imageQuality: 70,
+    );
+    if (file == null) return;
+
+    final bytes = await file.readAsBytes();
+    final base64Image = base64Encode(bytes);
+
+    setState(() {
+      _localFile = File(file.path);
+      _uploading = true;
+    });
+
+    final request = PersonalUpdateRequest(
+      nombreUsuario: _session.name,
+      phoneNumber: _session.phone,
+      correoUsuario: _session.email,
+      numeroDocumento: _session.cedula,
+      fotoFacial: [base64Image],
+    );
+
+    final ok = await _api.updateProfile(request, _session.token);
+    if (!mounted) return;
+
+    if (!ok) {
+      setState(() {
+        _uploading = false;
+        _localFile = null;
+      });
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          backgroundColor: Colors.red,
+          content: Text('No se pudo actualizar la foto de perfil'),
+        ),
+      );
+      return;
+    }
+
+    final id = _session.idUser;
+    String? newUrl;
+    if (id > 0) {
+      final profile = await _api.getProfile(id);
+      newUrl = profile?.imagePerfil;
+    }
+
+    if (newUrl != null && newUrl.isNotEmpty) {
+      await AuthSession.instance.refreshProfilePreview(imageUrl: newUrl);
+    }
+
+    if (!mounted) return;
+    setState(() {
+      _uploading = false;
+      _localFile = null;
+    });
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        backgroundColor: AppColors.primary,
+        content: Text('Foto de perfil actualizada'),
+      ),
+    );
+  }
+
+  Widget _avatarImage() {
+    if (_localFile != null) {
+      return Image.file(_localFile!, fit: BoxFit.cover);
+    }
+    final url = AuthSession.instance.imageUrl;
+    if (url.isNotEmpty) {
+      return Image.network(
+        url,
+        fit: BoxFit.cover,
+        errorBuilder: (_, __, ___) => Image.asset(
+          'assets/images/sidebar/user.png',
+          fit: BoxFit.cover,
+        ),
+      );
+    }
+    return Image.asset(
+      'assets/images/sidebar/user.png',
+      fit: BoxFit.cover,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -89,24 +217,53 @@ class _TechnicianAvatar extends StatelessWidget {
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               border: Border.all(color: AppColors.white, width: 2),
-              image: const DecorationImage(
-                image: AssetImage('assets/examples/image.png'),
-                fit: BoxFit.cover,
+            ),
+            child: ClipOval(
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  _avatarImage(),
+                  if (_uploading)
+                    Container(
+                      color: Colors.black.withValues(alpha: 0.35),
+                      child: const Center(
+                        child: SizedBox(
+                          width: 22,
+                          height: 22,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: AppColors.white,
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
               ),
             ),
           ),
           Positioned(
             right: 2,
             bottom: 2,
-            child: Container(
-              width: 20,
-              height: 20,
-              decoration: BoxDecoration(
-                color: AppColors.primary,
-                shape: BoxShape.circle,
-                border: Border.all(color: AppColors.white, width: 1.6),
+            child: Material(
+              color: AppColors.primary,
+              shape: const CircleBorder(),
+              child: InkWell(
+                customBorder: const CircleBorder(),
+                onTap: _uploading ? null : _changePhoto,
+                child: Container(
+                  width: 20,
+                  height: 20,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    border: Border.all(color: AppColors.white, width: 1.6),
+                  ),
+                  child: const Icon(
+                    Icons.add,
+                    color: AppColors.white,
+                    size: 14,
+                  ),
+                ),
               ),
-              child: const Icon(Icons.add, color: AppColors.white, size: 14),
             ),
           ),
         ],

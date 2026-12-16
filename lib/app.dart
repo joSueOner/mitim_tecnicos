@@ -2,10 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'core/theme/app_theme.dart';
-import 'features/shell/technician_shell.dart';
+import 'features/auth/presentation/auth_gate.dart';
 
 class MitimTecnicosApp extends StatelessWidget {
-  const MitimTecnicosApp({super.key});
+  const MitimTecnicosApp({super.key, this.home});
+
+  /// Permite inyectar el home en tests (p. ej. TechnicianShell sin AuthGate).
+  final Widget? home;
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +26,7 @@ class MitimTecnicosApp extends StatelessWidget {
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
       ],
-      home: const TechnicianShell(),
+      home: home ?? const AuthGate(),
     );
   }
 }

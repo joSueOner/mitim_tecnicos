@@ -3,6 +3,8 @@ import 'package:flutter/services.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../agenda/agenda_page.dart';
+import '../auth/services/auth_session.dart';
+import '../business/data/business_api.dart';
 import '../completadas/completadas_page.dart';
 import '../en_curso/en_curso_page.dart';
 import '../ganancias/ganancias_page.dart';
@@ -27,9 +29,50 @@ class TechnicianShell extends StatefulWidget {
 
 class _TechnicianShellState extends State<TechnicianShell> {
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
+  final BusinessApi _businessApi = BusinessApi();
+
   bool _online = true;
+  bool _onlineBusy = false;
   _ShellSection _section = _ShellSection.home;
   ServiceSegment _routerSegment = ServiceSegment.pendientes;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadOnlineStatus();
+  }
+
+  Future<void> _loadOnlineStatus() async {
+    final token = AuthSession.instance.token;
+    if (token.isEmpty) return;
+    final status = await _businessApi.getOnlineStatus(token);
+    if (!mounted || status == null) return;
+    setState(() => _online = status);
+  }
+
+  Future<void> _onOnlineChanged(bool value) async {
+    if (_onlineBusy || value == _online) return;
+    final token = AuthSession.instance.token;
+    if (token.isEmpty) return;
+
+    setState(() => _onlineBusy = true);
+    final ok = await _businessApi.setOnlineStatus(token, value);
+    if (!mounted) return;
+
+    setState(() {
+      _onlineBusy = false;
+      if (ok) _online = value;
+    });
+
+    if (!ok) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          backgroundColor: Colors.red,
+          content: Text('No se pudo cambiar el estado en línea'),
+        ),
+      );
+    }
+  }
 
   bool get _showsHomeBadges => _section == _ShellSection.home;
 
@@ -90,6 +133,18 @@ class _TechnicianShellState extends State<TechnicianShell> {
     }
   }
 
+  String get _displayFullName {
+    final sessionName = AuthSession.instance.fullName.trim();
+    if (sessionName.isNotEmpty) return sessionName;
+    return technicianPreview.fullName;
+  }
+
+  String get _displayFirstName {
+    final sessionName = AuthSession.instance.firstName.trim();
+    if (sessionName.isNotEmpty) return sessionName;
+    return technicianPreview.name;
+  }
+
   @override
   Widget build(BuildContext context) {
     final canPop =
@@ -110,7 +165,7 @@ class _TechnicianShellState extends State<TechnicianShell> {
         child: Scaffold(
           key: _scaffoldKey,
           backgroundColor: AppColors.white,
-          drawer: TechnicianSidebar(fullName: technicianPreview.fullName),
+          drawer: TechnicianSidebar(fullName: _displayFullName),
           body: Column(
             children: [
               Expanded(child: _body),
@@ -147,13 +202,11 @@ class _TechnicianShellState extends State<TechnicianShell> {
     return Column(
       children: [
         TechnicianHeader(
-          name: technicianPreview.name,
+          name: _displayFirstName,
           online: _online,
           notificationCount: technicianPreview.notificationCount,
           onMenuPressed: () => _scaffoldKey.currentState?.openDrawer(),
-          onOnlineChanged: (value) {
-            setState(() => _online = value);
-          },
+          onOnlineChanged: _onOnlineChanged,
         ),
         const SizedBox(height: 25),
         Padding(

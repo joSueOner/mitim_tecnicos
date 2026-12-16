@@ -1,4 +1,4 @@
-package com.mitim.tecnicos
+package com.mitim.proveedor
 
 import io.flutter.embedding.android.FlutterActivity
 

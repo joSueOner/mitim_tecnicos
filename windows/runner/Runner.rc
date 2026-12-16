@@ -89,11 +89,11 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
-            VALUE "CompanyName", "com.mitim.tecnicos" "\0"
+            VALUE "CompanyName", "com.mitim.proveedor" "\0"
             VALUE "FileDescription", "mitim_tecnicos" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
             VALUE "InternalName", "mitim_tecnicos" "\0"
-            VALUE "LegalCopyright", "Copyright (C) 2026 com.mitim.tecnicos. All rights reserved." "\0"
+            VALUE "LegalCopyright", "Copyright (C) 2026 com.mitim.proveedor. All rights reserved." "\0"
             VALUE "OriginalFilename", "mitim_tecnicos.exe" "\0"
             VALUE "ProductName", "mitim_tecnicos" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"

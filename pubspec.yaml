@@ -39,6 +39,19 @@ dependencies:
   table_calendar: ^3.3.0
   intl: ^0.20.2
   url_launcher: ^6.3.1
+  http: ^1.2.2
+  shared_preferences: ^2.3.3
+  flutter_secure_storage: ^9.2.4
+  firebase_core: ^3.8.1
+  firebase_auth: ^5.3.4
+  firebase_messaging: ^15.1.6
+  google_sign_in: ^6.2.2
+  package_info_plus: ^8.1.2
+  pinput: ^5.0.0
+  mask_text_input_formatter: ^2.9.0
+  image_picker: ^1.1.2
+  permission_handler: ^11.3.1
+  webview_flutter: ^4.14.1
 
 dependency_overrides:
   # flutter_localizations fija 0.20.2; table_calendar pide ^0.20.3
@@ -68,11 +81,13 @@ flutter:
 
   assets:
     - assets/examples/image.png
+    - assets/agreement.html
     - assets/images/navicons/
     - assets/images/mock/
     - assets/images/chat/
     - assets/images/sidebar/
     - assets/images/icons/
+    - assets/images/auth/
 
   fonts:
     - family: DMSans

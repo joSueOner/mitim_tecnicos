@@ -1,0 +1,467 @@
+{
+  "project_info": {
+    "project_number": "226037024565",
+    "firebase_url": "https://mitim-p-default-rtdb.firebaseio.com",
+    "project_id": "mitim-p",
+    "storage_bucket": "mitim-p.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:226037024565:android:0da11687709d39d5c36e7c",
+        "android_client_info": {
+          "package_name": "com.example.clientes_ui"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "226037024565-3l99fmh405f2o8n4pstlu1kti325fl9p.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.clientes_ui",
+            "certificate_hash": "cc20929f897bbfbbf188893bbc47bfc9c57b9fb5"
+          }
+        },
+        {
+          "client_id": "226037024565-8hbai14fo0p02tbj7q8pspot7nctic19.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.clientes_ui",
+            "certificate_hash": "394f031b48446ef416375b7a99289202ea374187"
+          }
+        },
+        {
+          "client_id": "226037024565-j5lp5qnb28djnaup5mc74duar25q0fo3.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.clientes_ui",
+            "certificate_hash": "8bc4faeba45ec174b35dcaf4e7128d4ff6a905cb"
+          }
+        },
+        {
+          "client_id": "226037024565-lchjg6cafg03mg65gjbsmv7d4btap615.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.clientes_ui",
+            "certificate_hash": "aca4afe0f7156d4c1f784ef664d43b9cfe8e7f1f"
+          }
+        },
+        {
+          "client_id": "226037024565-qgqsp12j0fghnt45v270ol0im0bt84uk.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAPA4HZVRuX1i99JBGKpLYMuvIASleo9-c"
+        },
+        {
+          "current_key": "AIzaSyChQs4wEW9i1hEktLWi-W_-hko5ZsCsNKw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "226037024565-qgqsp12j0fghnt45v270ol0im0bt84uk.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "226037024565-2sa8gevhpu795uhubd1esjtd8huntau4.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.mitim.proveedor",
+                "app_store_id": "6443994823"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:226037024565:android:3ba8f488909ceb5bc36e7c",
+        "android_client_info": {
+          "package_name": "com.example.proveedores_ui"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "226037024565-f08c33hlmrrq10qbm1921ksqmpd5r7jg.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.proveedores_ui",
+            "certificate_hash": "aca4afe0f7156d4c1f784ef664d43b9cfe8e7f1f"
+          }
+        },
+        {
+          "client_id": "226037024565-i09t6l2vicda4necp5rism31q1af1rk7.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.proveedores_ui",
+            "certificate_hash": "7986db62f4f504c6ef21a736791b742363d3e605"
+          }
+        },
+        {
+          "client_id": "226037024565-ndc63d7se40qrued626993i0ic68d3i1.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.proveedores_ui",
+            "certificate_hash": "edd5d14fc53b93209f81111b5704a62a65b60a42"
+          }
+        },
+        {
+          "client_id": "226037024565-qgqsp12j0fghnt45v270ol0im0bt84uk.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAPA4HZVRuX1i99JBGKpLYMuvIASleo9-c"
+        },
+        {
+          "current_key": "AIzaSyChQs4wEW9i1hEktLWi-W_-hko5ZsCsNKw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "226037024565-qgqsp12j0fghnt45v270ol0im0bt84uk.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "226037024565-2sa8gevhpu795uhubd1esjtd8huntau4.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.mitim.proveedor",
+                "app_store_id": "6443994823"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:226037024565:android:02a754ac81eead36c36e7c",
+        "android_client_info": {
+          "package_name": "com.mitim.clientes"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "226037024565-1gg90iao3mr0l3k1e4981hjkne37opdo.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mitim.clientes",
+            "certificate_hash": "aca4afe0f7156d4c1f784ef664d43b9cfe8e7f1f"
+          }
+        },
+        {
+          "client_id": "226037024565-2pcr24conueg2j790lvidvkdv1ejd0bd.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mitim.clientes",
+            "certificate_hash": "f09fa864e68447f41aefee160d1629bbd7d21af1"
+          }
+        },
+        {
+          "client_id": "226037024565-6n1b92sfe0hnu4gk15nfhsqq6mvbpm4q.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mitim.clientes",
+            "certificate_hash": "8bc4faeba45ec174b35dcaf4e7128d4ff6a905cb"
+          }
+        },
+        {
+          "client_id": "226037024565-8uu17ppkt0bo7hhhatdntfj41qbk1m2l.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mitim.clientes",
+            "certificate_hash": "edd5d14fc53b93209f81111b5704a62a65b60a42"
+          }
+        },
+        {
+          "client_id": "226037024565-alkt4sccd6jmcjbs99g6kukl843lu0gl.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mitim.clientes",
+            "certificate_hash": "f50f6b21aed3ba1324671a1863c9bcedd96f729f"
+          }
+        },
+        {
+          "client_id": "226037024565-gc8nf78gan9sp17j70kov511h1ba9l0b.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mitim.clientes",
+            "certificate_hash": "a7fe311a0a090e856e16a43d2080386dac92d993"
+          }
+        },
+        {
+          "client_id": "226037024565-n83l71v5631oq2oa9fojqid5ptm8jtgt.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mitim.clientes",
+            "certificate_hash": "11fd397a8298eea85f419dd14d62cf2f881d41b7"
+          }
+        },
+        {
+          "client_id": "226037024565-oq45b7cf0kssknjpr55kad8vbjsccuv5.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mitim.clientes",
+            "certificate_hash": "cc20929f897bbfbbf188893bbc47bfc9c57b9fb5"
+          }
+        },
+        {
+          "client_id": "226037024565-pu929uu8d2bd7dt3gsm0bpaq7bsvnt4d.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mitim.clientes",
+            "certificate_hash": "394f031b48446ef416375b7a99289202ea374187"
+          }
+        },
+        {
+          "client_id": "226037024565-qgqsp12j0fghnt45v270ol0im0bt84uk.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAPA4HZVRuX1i99JBGKpLYMuvIASleo9-c"
+        },
+        {
+          "current_key": "AIzaSyChQs4wEW9i1hEktLWi-W_-hko5ZsCsNKw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "226037024565-qgqsp12j0fghnt45v270ol0im0bt84uk.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "226037024565-2sa8gevhpu795uhubd1esjtd8huntau4.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.mitim.proveedor",
+                "app_store_id": "6443994823"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:226037024565:android:4d628216645a6525c36e7c",
+        "android_client_info": {
+          "package_name": "com.mitim.clientes.dev"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "226037024565-qgqsp12j0fghnt45v270ol0im0bt84uk.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAPA4HZVRuX1i99JBGKpLYMuvIASleo9-c"
+        },
+        {
+          "current_key": "AIzaSyChQs4wEW9i1hEktLWi-W_-hko5ZsCsNKw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "226037024565-qgqsp12j0fghnt45v270ol0im0bt84uk.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "226037024565-2sa8gevhpu795uhubd1esjtd8huntau4.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.mitim.proveedor",
+                "app_store_id": "6443994823"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:226037024565:android:557dd3fe798545c7c36e7c",
+        "android_client_info": {
+          "package_name": "com.mitim.proveedor"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "226037024565-5mdi0dnlg3ssd6h9ja4c8eak2kg11lod.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mitim.proveedor",
+            "certificate_hash": "aca4afe0f7156d4c1f784ef664d43b9cfe8e7f1f"
+          }
+        },
+        {
+          "client_id": "226037024565-6cn59d6020o9q9cdpsh91hqr9iui4kit.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mitim.proveedor",
+            "certificate_hash": "11fd397a8298eea85f419dd14d62cf2f881d41b7"
+          }
+        },
+        {
+          "client_id": "226037024565-chp1m0t79pgicnn0160vi4r6hcmtba4r.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mitim.proveedor",
+            "certificate_hash": "84ff89722974e0e0401299c39a7dbab1a0020c4d"
+          }
+        },
+        {
+          "client_id": "226037024565-csejj1sqhk2rr1uvhsm2ee2nfvq9v2s8.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mitim.proveedor",
+            "certificate_hash": "f50f6b21aed3ba1324671a1863c9bcedd96f729f"
+          }
+        },
+        {
+          "client_id": "226037024565-cv8sp0fvqbaghi5urk5bvvuhlhi8q12n.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mitim.proveedor",
+            "certificate_hash": "edd5d14fc53b93209f81111b5704a62a65b60a42"
+          }
+        },
+        {
+          "client_id": "226037024565-fi1ds7l2hf7ur894ec1vtidkvvu1lrui.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mitim.proveedor",
+            "certificate_hash": "7986db62f4f504c6ef21a736791b742363d3e605"
+          }
+        },
+        {
+          "client_id": "226037024565-kvsusjeg0u7585lbp9jhvm7t261hs0f1.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mitim.proveedor",
+            "certificate_hash": "394f031b48446ef416375b7a99289202ea374187"
+          }
+        },
+        {
+          "client_id": "226037024565-odpnb5aen1fmt92lnh5vdvs5kcsu1hkv.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mitim.proveedor",
+            "certificate_hash": "8bc4faeba45ec174b35dcaf4e7128d4ff6a905cb"
+          }
+        },
+        {
+          "client_id": "226037024565-rf9ei2g5klstvnk0bs0h4kbf672a9tr0.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mitim.proveedor",
+            "certificate_hash": "9fb634bbcbe846252530d05ccde0eb243cf9ef80"
+          }
+        },
+        {
+          "client_id": "226037024565-qgqsp12j0fghnt45v270ol0im0bt84uk.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAPA4HZVRuX1i99JBGKpLYMuvIASleo9-c"
+        },
+        {
+          "current_key": "AIzaSyChQs4wEW9i1hEktLWi-W_-hko5ZsCsNKw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "226037024565-qgqsp12j0fghnt45v270ol0im0bt84uk.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "226037024565-2sa8gevhpu795uhubd1esjtd8huntau4.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.mitim.proveedor",
+                "app_store_id": "6443994823"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:226037024565:android:1e41432f122d09c9c36e7c",
+        "android_client_info": {
+          "package_name": "com.mitim.proveedor.prod"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "226037024565-u07me6je4eeadc49r9f2fjrpju4pj8dn.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mitim.proveedor.prod",
+            "certificate_hash": "394f031b48446ef416375b7a99289202ea374187"
+          }
+        },
+        {
+          "client_id": "226037024565-us30rmrtd80pn22ihcfu7jman8dpb95f.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mitim.proveedor.prod",
+            "certificate_hash": "aca4afe0f7156d4c1f784ef664d43b9cfe8e7f1f"
+          }
+        },
+        {
+          "client_id": "226037024565-qgqsp12j0fghnt45v270ol0im0bt84uk.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAPA4HZVRuX1i99JBGKpLYMuvIASleo9-c"
+        },
+        {
+          "current_key": "AIzaSyChQs4wEW9i1hEktLWi-W_-hko5ZsCsNKw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "226037024565-qgqsp12j0fghnt45v270ol0im0bt84uk.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "226037024565-2sa8gevhpu795uhubd1esjtd8huntau4.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.mitim.proveedor",
+                "app_store_id": "6443994823"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
